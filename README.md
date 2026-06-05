@@ -33,6 +33,10 @@ npm install
 
 ## Run in development
 
+```bash
+npm run build
+```
+
 Start the dev server (uses Turbopack with hot reloading):
 
 ```bash
