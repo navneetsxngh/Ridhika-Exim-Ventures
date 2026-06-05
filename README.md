@@ -1,36 +1,106 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ridhika Exim Ventures
 
-## Getting Started
+A static marketing and product-catalog website for **Ridhika Exim Ventures**, an
+Indian exporter of agricultural and herbal goods (Aloe Vera products, herbal
+powders, spices, pulses, chickpeas & beans, and cocopeat).
 
-First, run the development server:
+Built with **Next.js 16** (App Router), **React 19**, and **Tailwind CSS v4**,
+and exported as a fully static site. There is no backend, database, or API —
+every page is generated at build time, and lead generation runs through WhatsApp
+deep links.
+
+## Prerequisites
+
+- **Node.js 18.18 or later** (Node 20+ recommended).
+- **npm** (ships with Node). The repo includes a `package-lock.json`, so npm is
+  the supported package manager.
+
+Check your version:
+
+```bash
+node --version
+```
+
+## Install
+
+Clone the repository and install dependencies:
+
+```bash
+git clone <repository-url>
+cd "Ridhika Exim"
+npm install
+```
+
+## Run in development
+
+Start the dev server (uses Turbopack with hot reloading):
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000) in your browser. Pages
+auto-update as you edit files.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build (static export)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`next.config.ts` sets `output: "export"`, so the build produces a fully static
+site:
 
-## Learn More
+```bash
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+The generated site is written to the **`out/`** directory. There is no Node
+server in production — `out/` can be deployed to any static host (Netlify,
+GitHub Pages, S3/CloudFront, nginx, etc.).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+> This project has no test suite. `npm run build` is the main validation step —
+> it catches type errors, invalid `generateStaticParams`, and any code that is
+> incompatible with static export.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Preview the production build
 
-## Deploy on Vercel
+Serve the static `out/` directory with any static file server, for example:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npx serve out
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Lint
+
+```bash
+npm run lint
+```
+
+## Project layout
+
+```
+src/
+  app/                 # App Router pages (home, about, products, contact, etc.)
+    products/[slug]/   # Per-product pages, statically generated
+    sitemap.ts         # SEO sitemap, robots.ts
+  components/          # UI components grouped by area
+  lib/
+    products.ts        # Single source of truth for the product catalog
+    metadata.ts        # SEO metadata + JSON-LD helpers
+    whatsapp.ts        # Builds wa.me inquiry deep links
+public/images/         # Product and category images
+```
+
+### Editing the catalog
+
+To add or change a product or category, edit **`src/lib/products.ts`**. Pages,
+the sitemap, and SEO metadata regenerate from this file automatically. When
+adding a product, make sure its `imagePath` (e.g.
+`/images/products/<slug>.jpg`) has a matching file under `public/images/`, and
+keep each category's `productCount` in sync.
+
+## Configuration notes
+
+- **Trailing slashes:** `trailingSlash: true` is set, so internal links and
+  canonical URLs use a trailing slash (`/products/`, not `/products`).
+- **Images:** `images.unoptimized: true` is required for static export, so
+  `next/image` does no server-side optimization.
+- **WhatsApp number:** the contact number lives in `src/lib/whatsapp.ts`
+  (`WHATSAPP_NUMBER`).
