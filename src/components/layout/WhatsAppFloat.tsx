@@ -1,5 +1,3 @@
-"use client";
-
 import { MessageCircle } from "lucide-react";
 import { generateWhatsAppUrl } from "@/lib/whatsapp";
 

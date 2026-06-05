@@ -1,5 +1,5 @@
-import Link from "next/link";
-import Image from "next/image";
+import Link from "@/components/compat/Link";
+import Image from "@/components/compat/Image";
 import { MessageCircle, Mail, MapPin } from "lucide-react";
 import { generateWhatsAppUrl } from "@/lib/whatsapp";
 import { categories } from "@/lib/products";

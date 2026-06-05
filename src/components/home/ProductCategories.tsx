@@ -1,5 +1,3 @@
-"use client";
-
 import { categories } from "@/lib/products";
 import SectionHeading from "@/components/ui/SectionHeading";
 import CategoryCard from "@/components/ui/CategoryCard";

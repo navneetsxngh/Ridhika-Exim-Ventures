@@ -1,42 +1,7 @@
-import type { Metadata } from "next";
 import type { Product } from "./products";
 
 const SITE_URL = "https://ridhikaexim.com";
 const SITE_NAME = "Ridhika Exim Ventures";
-
-export function generateProductMetadata(product: Product): Metadata {
-  const title = `${product.name} — Export Quality | ${SITE_NAME}`;
-  const description = product.description;
-
-  return {
-    title,
-    description,
-    openGraph: {
-      title,
-      description,
-      url: `${SITE_URL}/products/${product.slug}/`,
-      siteName: SITE_NAME,
-      type: "website",
-      images: [
-        {
-          url: `${SITE_URL}${product.imagePath}`,
-          width: 800,
-          height: 600,
-          alt: product.name,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [`${SITE_URL}${product.imagePath}`],
-    },
-    alternates: {
-      canonical: `${SITE_URL}/products/${product.slug}/`,
-    },
-  };
-}
 
 export function generateProductJsonLd(product: Product): string {
   const jsonLd = {

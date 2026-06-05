@@ -1,8 +1,6 @@
-"use client";
-
 import { useState, useEffect } from "react";
-import Link from "next/link";
-import Image from "next/image";
+import Link from "@/components/compat/Link";
+import Image from "@/components/compat/Image";
 import { Menu, X, MessageCircle } from "lucide-react";
 import { generateWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -43,6 +41,7 @@ export default function Header() {
               alt="Ridhika Exim Ventures Logo"
               width={180}
               height={56}
+              priority
               className="h-12 md:h-14 w-auto object-contain py-1"
             />
           </Link>

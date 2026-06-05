@@ -7,7 +7,7 @@ import ExportCapability from "@/components/home/ExportCapability";
 import StatisticsSection from "@/components/home/StatisticsSection";
 import ContactCTA from "@/components/home/ContactCTA";
 
-export default function HomePage() {
+export default function Home() {
   return (
     <>
       <HeroSection />

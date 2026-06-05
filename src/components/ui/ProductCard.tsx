@@ -1,8 +1,6 @@
-"use client";
-
 import { useRef } from "react";
-import Link from "next/link";
-import Image from "next/image";
+import Link from "@/components/compat/Link";
+import Image from "@/components/compat/Image";
 import { motion, useInView } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import type { Product } from "@/lib/products";

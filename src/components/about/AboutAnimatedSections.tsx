@@ -1,7 +1,5 @@
-"use client";
-
 import { useRef } from "react";
-import Link from "next/link";
+import Link from "@/components/compat/Link";
 import { motion, useInView } from "motion/react";
 import {
   ShieldCheck,
@@ -12,6 +10,10 @@ import {
   MessageCircle,
   Sparkles,
   Globe,
+  Phone,
+  Mail,
+  UserRound,
+  Code2,
 } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { getAllCategories } from "@/lib/products";
@@ -41,6 +43,11 @@ function AnimatedDiv({
     </motion.div>
   );
 }
+
+const owners = [
+  { name: "Ashok Singh", phone: "+91 9414480835", tel: "+919414480835" },
+  { name: "Pragya Singh", phone: "+91 9024625001", tel: "+919024625001" },
+];
 
 const values = [
   {
@@ -133,6 +140,75 @@ export default function AboutAnimatedSections() {
                     allow us to offer competitive pricing while maintaining the
                     highest standards of product integrity.
                   </p>
+                </div>
+              </div>
+            </div>
+          </AnimatedDiv>
+        </div>
+      </section>
+
+      {/* Leadership / Owners */}
+      <section className="section-padding bg-muted">
+        <div className="container-default">
+          <SectionHeading
+            title="Our Leadership"
+            subtitle="Meet the people behind Ridhika Exim Ventures."
+          />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8 max-w-3xl mx-auto">
+            {owners.map((owner, index) => (
+              <AnimatedDiv key={owner.name} delay={index * 0.1}>
+                <div className="bg-card rounded-xl border border-border p-6 md:p-8 h-full text-center hover:shadow-md hover:border-primary/20 transition-all duration-300">
+                  <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-5">
+                    <UserRound className="w-8 h-8 text-primary" />
+                  </div>
+                  <h3 className="font-heading font-semibold text-lg text-foreground mb-1">
+                    {owner.name}
+                  </h3>
+                  <p className="text-sm text-muted-foreground mb-4">Owner</p>
+                  <a
+                    href={`tel:${owner.tel}`}
+                    className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary-dark transition-colors"
+                  >
+                    <Phone className="w-4 h-4" />
+                    {owner.phone}
+                  </a>
+                </div>
+              </AnimatedDiv>
+            ))}
+          </div>
+
+          {/* Developer Credit */}
+          <AnimatedDiv delay={0.2} className="max-w-3xl mx-auto mt-8">
+            <div className="bg-card rounded-xl border border-border p-6 md:p-7">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center shrink-0">
+                    <Code2 className="w-6 h-6 text-secondary" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-0.5">
+                      Website Developed By
+                    </p>
+                    <h3 className="font-heading font-semibold text-foreground">
+                      Navneet Singh
+                    </h3>
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:ml-auto">
+                  <a
+                    href="tel:+916377308345"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary-dark transition-colors"
+                  >
+                    <Phone className="w-4 h-4" />
+                    +91 6377308345
+                  </a>
+                  <a
+                    href="mailto:singhnavneet2587@gmail.com"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary-dark transition-colors"
+                  >
+                    <Mail className="w-4 h-4" />
+                    singhnavneet2587@gmail.com
+                  </a>
                 </div>
               </div>
             </div>

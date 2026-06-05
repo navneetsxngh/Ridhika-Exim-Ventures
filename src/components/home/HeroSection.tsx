@@ -1,8 +1,6 @@
-"use client";
-
 import { useRef, useState, useEffect } from "react";
-import Link from "next/link";
-import Image from "next/image";
+import Link from "@/components/compat/Link";
+import Image from "@/components/compat/Image";
 import { motion, useInView, AnimatePresence } from "motion/react";
 import { ArrowRight, MessageCircle, Leaf, Sprout, Wheat } from "lucide-react";
 import AuroraBackground from "@/components/ui/AuroraBackground";
